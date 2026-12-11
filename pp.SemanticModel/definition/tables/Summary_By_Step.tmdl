@@ -1,0 +1,62 @@
+table Summary_By_Step
+	lineageTag: bfd0fdf7-cb5d-4762-b33a-c648177bbd8b
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: fbabe220-1f85-4421-9cc9-75d5cc18c309
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: fa9b9e02-9c23-4251-9ac9-45ad2e9b25b9
+		summarizeBy: none
+		sourceColumn: Total_Transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fraud_Transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b0a2d7d-e0a3-4dbe-ae86-b8b6329c8b46
+		summarizeBy: none
+		sourceColumn: Fraud_Transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Amount
+		dataType: double
+		lineageTag: a1e6fb8c-c8c9-45b4-8ce3-74afb7d7f839
+		summarizeBy: none
+		sourceColumn: Total_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Fraud_Amount
+		dataType: double
+		lineageTag: ea05aac8-76cf-4eda-8fba-de034e929e55
+		summarizeBy: none
+		sourceColumn: Fraud_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Summary_By_Step = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Documents\Downloads\Financial_Fraud_Intelligence_PBIP\Financial_Fraud_Intelligence_PBIP\Data\Summary_By_Step.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"step", Int64.Type}, {"Total_Transactions", Int64.Type}, {"Fraud_Transactions", Int64.Type}, {"Total_Amount", type number}, {"Fraud_Amount", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

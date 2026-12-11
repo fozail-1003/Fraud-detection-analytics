@@ -1,0 +1,55 @@
+{
+  "name": "Fraud Intelligence - Charcoal & Terracotta",
+  "dataColors": [
+    "#D96C45",
+    "#D6AD60",
+    "#87977E",
+    "#B7A99A",
+    "#9C5741",
+    "#E6C98F",
+    "#697A68",
+    "#F0A07B"
+  ],
+  "background": "#F3F0E8",
+  "foreground": "#242522",
+  "tableAccent": "#D96C45",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontFace": "Aptos Display",
+            "fontSize": 13,
+            "fontColor": {
+              "solid": {
+                "color": "#242522"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FBFAF6"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E4DED2"
+              }
+            },
+            "radius": 8
+          }
+        ]
+      }
+    }
+  }
+}

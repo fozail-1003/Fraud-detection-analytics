@@ -1,0 +1,81 @@
+table Executive_KPI_Summary
+	lineageTag: 721fe49d-326f-47ba-aed8-6aac876cacb4
+
+	column Total_Transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: bfdd768d-3b88-484e-b13d-164d30585a51
+		summarizeBy: sum
+		sourceColumn: Total_Transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fraud_Transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: c5822af2-21ed-4ac1-8b42-42d492f8bf48
+		summarizeBy: sum
+		sourceColumn: Fraud_Transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Legitimate_Transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: 498ef868-c092-49f2-a6a2-22b0a6bf2ecd
+		summarizeBy: sum
+		sourceColumn: Legitimate_Transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fraud_Rate_Percent
+		dataType: double
+		lineageTag: b25826a1-0b0b-4766-b81b-0d14c524a4e4
+		summarizeBy: sum
+		sourceColumn: Fraud_Rate_Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Source_Flagged_Transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: 420806e7-dbfe-4846-8859-dd6929598c3b
+		summarizeBy: sum
+		sourceColumn: Source_Flagged_Transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Transaction_Amount
+		dataType: double
+		lineageTag: a8c6f89f-48c3-4892-b657-dc5c173a3900
+		summarizeBy: sum
+		sourceColumn: Total_Transaction_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Fraud_Amount
+		dataType: double
+		lineageTag: eccc7199-2f0e-4f50-af7c-8b8765268705
+		summarizeBy: sum
+		sourceColumn: Fraud_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Executive_KPI_Summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Documents\Downloads\Financial_Fraud_Intelligence_PBIP\Financial_Fraud_Intelligence_PBIP\Data\Executive_KPI_Summary.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Total_Transactions", Int64.Type}, {"Fraud_Transactions", Int64.Type}, {"Legitimate_Transactions", Int64.Type}, {"Fraud_Rate_Percent", type number}, {"Source_Flagged_Transactions", Int64.Type}, {"Total_Transaction_Amount", type number}, {"Fraud_Amount", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,138 @@
+table Model_Comparison
+	lineageTag: ae9d1b8d-8adc-4ff0-8671-74d43cbbdff1
+
+	column Model
+		dataType: string
+		lineageTag: eac2883b-5315-4842-925f-e3863c4789f3
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column Threshold
+		dataType: double
+		lineageTag: dd09f351-f8d3-440c-9967-8de50ebdec48
+		summarizeBy: sum
+		sourceColumn: Threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Accuracy
+		dataType: double
+		lineageTag: 54283aff-6dd6-40a8-a4c1-39cbfd5b176d
+		summarizeBy: sum
+		sourceColumn: Accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Precision
+		dataType: double
+		lineageTag: ef165c18-61f8-4a34-89c2-b31088448cca
+		summarizeBy: sum
+		sourceColumn: Precision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Recall
+		dataType: double
+		lineageTag: 73fe1537-c00a-455f-9232-d5ff549ea4b8
+		summarizeBy: sum
+		sourceColumn: Recall
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column F1
+		dataType: double
+		lineageTag: 2fbe9104-9e42-41c4-b0ec-de5bcfbba8c0
+		summarizeBy: sum
+		sourceColumn: F1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PR_AUC_Average_Precision
+		dataType: double
+		lineageTag: 2c58b66a-51e0-4a20-9e44-7875cd5779f4
+		summarizeBy: sum
+		sourceColumn: PR_AUC_Average_Precision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ROC_AUC
+		dataType: double
+		lineageTag: 4db5971f-5e6e-4419-80c7-88676d386608
+		summarizeBy: sum
+		sourceColumn: ROC_AUC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TN
+		dataType: int64
+		formatString: 0
+		lineageTag: a556a557-07ac-4020-8464-d467f2554ec2
+		summarizeBy: sum
+		sourceColumn: TN
+
+		annotation SummarizationSetBy = Automatic
+
+	column FP
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bba9f86-f578-4b46-ad2a-f5eebe71cd2d
+		summarizeBy: sum
+		sourceColumn: FP
+
+		annotation SummarizationSetBy = Automatic
+
+	column FN
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c42d7ca-3332-447a-b6cb-c8d17b0fc00e
+		summarizeBy: sum
+		sourceColumn: FN
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP
+		dataType: int64
+		formatString: 0
+		lineageTag: 76c24620-9dbd-4d30-94e4-05895136c190
+		summarizeBy: sum
+		sourceColumn: TP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estimated_Cost
+		dataType: int64
+		formatString: 0
+		lineageTag: 53cb5612-4ec2-4c96-a8ab-093810e3a88f
+		summarizeBy: sum
+		sourceColumn: Estimated_Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Model_Comparison = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Documents\Downloads\Financial_Fraud_Intelligence_PBIP\Financial_Fraud_Intelligence_PBIP\Data\Model_Comparison.csv"),[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Model", type text}, {"Threshold", type number}, {"Accuracy", type number}, {"Precision", type number}, {"Recall", type number}, {"F1", type number}, {"PR_AUC_Average_Precision", type number}, {"ROC_AUC", type number}, {"TN", Int64.Type}, {"FP", Int64.Type}, {"FN", Int64.Type}, {"TP", Int64.Type}, {"Estimated_Cost", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

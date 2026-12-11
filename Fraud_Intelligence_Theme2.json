@@ -1,0 +1,111 @@
+{
+  "name": "Fraud Intelligence - Punchy Editorial",
+  "dataColors": [
+    "#FF5A36",
+    "#F4B942",
+    "#25B89A",
+    "#D94F9D",
+    "#9B78F6",
+    "#A8C94A",
+    "#E9824A",
+    "#6F786F"
+  ],
+  "background": "#171A1F",
+  "foreground": "#F5F0E8",
+  "tableAccent": "#FF5A36",
+  "good": "#25B89A",
+  "neutral": "#F4B942",
+  "bad": "#FF5A36",
+  "maximum": "#FF5A36",
+  "center": "#F4B942",
+  "minimum": "#25B89A",
+  "null": "#8C8F96",
+  "textClasses": {
+    "title": {
+      "fontFace": "Aptos Display",
+      "fontSize": 16,
+      "color": "#F5F0E8"
+    },
+    "header": {
+      "fontFace": "Aptos Display",
+      "fontSize": 12,
+      "color": "#F5F0E8"
+    },
+    "callout": {
+      "fontFace": "Aptos Display",
+      "fontSize": 28,
+      "color": "#FF5A36"
+    },
+    "label": {
+      "fontFace": "Aptos",
+      "fontSize": 10,
+      "color": "#C9C4BA"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontFace": "Aptos Display",
+            "fontSize": 14,
+            "fontColor": {
+              "solid": {
+                "color": "#F5F0E8"
+              }
+            },
+            "alignment": "left"
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#22262D"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#3A4049"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true,
+            "foreground": {
+              "solid": {
+                "color": "#C9C4BA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#171A1F"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

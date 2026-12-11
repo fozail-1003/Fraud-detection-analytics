@@ -1,0 +1,8 @@
+relationship AutoDetected_e2d0be4a-4de6-4b48-827b-4b14306eb80d
+	fromColumn: Test_Predictions.step
+	toColumn: Summary_By_Step.step
+
+relationship AutoDetected_63db1b15-9435-491f-a037-7718da5c6320
+	fromColumn: Test_Predictions.type
+	toColumn: Summary_By_Transaction_Type.type
+

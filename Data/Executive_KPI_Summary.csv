@@ -1,0 +1,2 @@
+Total_Transactions,Fraud_Transactions,Legitimate_Transactions,Fraud_Rate_Percent,Source_Flagged_Transactions,Total_Transaction_Amount,Fraud_Amount
+6362620,8213.0,6354407.0,0.129082,16.0,1144392944759.755,12056415427.840006

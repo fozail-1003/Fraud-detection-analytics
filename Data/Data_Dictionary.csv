@@ -1,0 +1,10 @@
+Field,Description
+step,Simulated time index in PaySim; not a calendar timestamp.
+type,"Transaction type: CASH_IN, CASH_OUT, DEBIT, PAYMENT, TRANSFER."
+amount,Transaction amount.
+isFraud,"Ground-truth target label (1=fraud, 0=legitimate)."
+isFlaggedFraud,Original PaySim system flag.
+sender_txn_count_prev10,"Sender transactions in previous 10 step units, excluding current step."
+receiver_txn_count_prev10,"Receiver transactions in previous 10 step units, excluding current step."
+sender_amount_deviation_ratio,Current amount divided by sender past average amount.
+sender_amount_zscore,Current amount standardized against sender past amount mean and standard deviation.

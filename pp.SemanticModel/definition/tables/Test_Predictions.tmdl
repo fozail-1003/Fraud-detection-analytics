@@ -1,0 +1,98 @@
+table Test_Predictions
+	lineageTag: 5f29879b-58e6-4c3c-8c10-c43726e4952a
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ef9afae-f8e4-4a7d-a1df-7bf8e459d45d
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_row_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 13986133-0629-4ef0-bda7-da01d347148a
+		summarizeBy: sum
+		sourceColumn: source_row_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: 6d34776a-04a7-47ca-a74a-40315dbe9c06
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: b0521116-b70d-409a-ba56-f8d405d74c52
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column isFraud
+		dataType: int64
+		formatString: 0
+		lineageTag: d91892d9-4ef6-465d-9747-b5d0ff25c2f1
+		summarizeBy: sum
+		sourceColumn: isFraud
+
+		annotation SummarizationSetBy = Automatic
+
+	column Random_Forest_probability
+		dataType: double
+		lineageTag: d7ba230c-18fe-401e-98ae-11e35bcde3f8
+		summarizeBy: sum
+		sourceColumn: Random_Forest_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Random_Forest_prediction
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b74b3ad-fe78-4e89-b486-41c192f825dd
+		summarizeBy: sum
+		sourceColumn: Random_Forest_prediction
+
+		annotation SummarizationSetBy = Automatic
+
+	column XGBoost_probability
+		dataType: double
+		lineageTag: 692ee341-c541-4de4-93a5-6da9df0d706d
+		summarizeBy: sum
+		sourceColumn: XGBoost_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column XGBoost_prediction
+		dataType: int64
+		formatString: 0
+		lineageTag: 11bfc472-9b22-4df1-82ea-212697f6c4cf
+		summarizeBy: sum
+		sourceColumn: XGBoost_prediction
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Test_Predictions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Documents\Downloads\Financial_Fraud_Intelligence_PBIP\Financial_Fraud_Intelligence_PBIP\Data\Test_Predictions.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"step", Int64.Type}, {"source_row_id", Int64.Type}, {"type", type text}, {"amount", type number}, {"isFraud", Int64.Type}, {"Random_Forest_probability", type number}, {"Random_Forest_prediction", Int64.Type}, {"XGBoost_probability", type number}, {"XGBoost_prediction", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

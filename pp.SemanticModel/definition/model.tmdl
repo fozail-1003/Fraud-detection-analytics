@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Executive_KPI_Summary","Model_Comparison","Summary_By_Step","Summary_By_Transaction_Type","Test_Predictions","Data_Dictionary"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Executive_KPI_Summary
+ref table Model_Comparison
+ref table Summary_By_Step
+ref table Summary_By_Transaction_Type
+ref table Test_Predictions
+ref table Data_Dictionary
+
+ref cultureInfo en-US
+
